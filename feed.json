@@ -1,0 +1,79 @@
+[
+  {
+    "id": "sd-201",
+    "source": "image",
+    "category": "Breaking",
+    "template": "breaking_red",
+    "district": "Gangtok",
+    "published_at": "2027-01-01T03:28:00Z",
+    "headline": "NH-10 reopened for light vehicles after landslide clearance",
+    "summary": "Border Roads teams cleared debris near 29th Mile early Friday. Heavy trucks remain restricted until inspection.",
+    "img_url": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1080&q=80&auto=format&fit=crop",
+    "credit": "Photo via Unsplash",
+    "unconfirmed": false
+  },
+  {
+    "id": "sd-202",
+    "source": "image",
+    "category": "Roads",
+    "template": "road_coral",
+    "district": "Mangan",
+    "published_at": "2027-01-01T02:55:00Z",
+    "headline": "North Sikkim travel advisory issued for morning convoy hours",
+    "summary": "District traffic police ask tourists to depart before 9 AM due to fog and single-lane stretches.",
+    "img_url": "https://invalid.example.invalid/expired-road-photo.webp",
+    "credit": "District Traffic Update",
+    "unconfirmed": false
+  },
+  {
+    "id": "sd-203",
+    "source": "image",
+    "category": "Weather",
+    "template": "weather_blue",
+    "district": "Namchi",
+    "published_at": "2027-01-01T02:10:00Z",
+    "headline": "Cold wave intensifies across upper hills, rain likely tonight",
+    "summary": "Minimum temperatures dipped below 4°C in higher belts with scattered evening showers forecast.",
+    "img_url": "https://i.ytimg.com/vi/aqz-KE-bpKQ/maxresdefault.jpg",
+    "credit": "IMD / YouTube thumbnail",
+    "unconfirmed": false
+  },
+  {
+    "id": "sd-204",
+    "source": "image",
+    "category": "Notice",
+    "template": "notice_cream",
+    "district": "Gyalshing",
+    "published_at": "2027-01-01T01:05:00Z",
+    "headline": "State scholarship renewal deadline extended by ten days",
+    "summary": "Students can submit verified certificates online without late fees through January 11.",
+    "img_url": "https://invalid.example.invalid/notice-photo.webp",
+    "credit": "Education Dept. Notice",
+    "unconfirmed": true
+  },
+  {
+    "id": "sd-205",
+    "source": "image",
+    "category": "Update",
+    "template": "update_yellow",
+    "district": "Pakyong",
+    "published_at": "2026-12-31T22:40:00Z",
+    "headline": "Community health camp draws over 400 residents in Pakyong",
+    "summary": "Free eye checkups, blood pressure screening, and maternal care consultations ran through the afternoon.",
+    "img_url": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1080&q=80&auto=format&fit=crop",
+    "credit": "Photo via Unsplash",
+    "unconfirmed": false
+  },
+  {
+    "id": "sd-206",
+    "source": "fb_embed",
+    "category": "Update",
+    "template": "update_yellow",
+    "district": "Sikkim",
+    "published_at": "2026-12-31T21:15:00Z",
+    "headline": "Watch official briefing clip shared on Facebook",
+    "summary": "Opened inside a framed public post view so raw expiring fbcdn links are never stored.",
+    "media_url": "https://www.facebook.com/facebook/posts/10153231379946729",
+    "credit": "Public Facebook post"
+  }
+]

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Sikkim Daily · Admin</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,sans-serif;background:#071421;color:#FFF9EE;max-width:560px;margin:auto;padding-bottom:84px}
+    header{position:sticky;top:0;z-index:10;background:#0B2740;border-bottom:3px solid #FFD84D;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    h1{font-size:16px;font-weight:800;letter-spacing:.02em}
+    h1 span{color:#FFD84D}
+    main{padding:14px;display:flex;flex-direction:column;gap:12px}
+    .card{background:#0B2033;border:1px solid #1C3D58;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .badge{font-size:11px;font-weight:800;padding:3px 8px;border-radius:5px;letter-spacing:.04em}
+    .b-Breaking{background:#D71920;color:#fff}.b-Roads{background:#FF9075;color:#071421}
+    .b-Weather{background:#4A9ED6;color:#fff}.b-Notice{background:#FFF8ED;color:#0B2740}.b-Update{background:#FFD84D;color:#071421}
+    .meta{font-size:12px;color:#A9B7C3}
+    .hl{font-size:16px;font-weight:800;line-height:1.25}
+    .sum{font-size:13px;color:#D8E2EC;line-height:1.35}
+    button,input,select,textarea{font:inherit;font-size:14px;border-radius:10px;border:1px solid #2A4C6B;background:#071421;color:#FFF9EE;padding:9px 11px;width:100%}
+    button{width:auto;cursor:pointer;font-weight:700;font-size:13px;padding:8px 12px}
+    .btn-y{background:#FFD84D;color:#071421;border:0}
+    .btn-g{background:#15803D;color:#fff;border:0}
+    .btn-r{background:#BF1D27;color:#fff;border:0}
+    .btn-s{background:#12304A;color:#FFF9EE}
+    .btns{display:flex;gap:8px;flex-wrap:wrap}
+    nav{position:fixed;bottom:0;left:0;right:0;background:#0B2740;border-top:1px solid #1C3D58;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px;max-width:560px;margin:auto}
+    nav button{background:transparent;border:0;color:#A9B7C3;padding:8px 4px;border-radius:10px;font-size:12px}
+    nav button.active{background:#FFD84D;color:#071421}
+    .hidden{display:none!important}
+    #toast{font-size:12px;background:#12304A;border:1px solid #FFD84D;border-radius:10px;padding:8px 12px;color:#FFF9EE}
+    label{font-size:12px;color:#A9B7C3;display:flex;flex-direction:column;gap:4px}
+    .thumb{width:100%;max-height:180px;object-fit:cover;border-radius:10px;background:#071421}
+  </style>
+</head>
+<body>
+<header>
+  <h1>THE <span>SIKKIM DAILY</span> · Admin</h1>
+  <button id="scrapeBtn" class="btn-y hidden">Scrape now</button>
+</header>
+
+<main>
+  <div id="toast" class="hidden"></div>
+
+  <section id="loginView" class="card">
+    <h2 style="font-size:16px">Sign in</h2>
+    <p class="meta">Enter your Render ADMIN_PASSWORD to review drafts and post updates.</p>
+    <input id="pwInput" type="password" placeholder="Admin password" />
+    <button id="loginBtn" class="btn-y" style="width:100%">Sign in</button>
+  </section>
+
+  <section id="draftsView" class="hidden"></section>
+  <section id="liveView" class="hidden"></section>
+
+  <section id="postView" class="hidden">
+    <div class="card">
+      <h2 style="font-size:15px">Breaking Banner (top strip)</h2>
+      <input id="bannerInput" placeholder="Leave blank to hide banner" />
+      <div class="btns">
+        <button id="saveBannerBtn" class="btn-r">Update Banner</button>
+        <button id="clearBannerBtn" class="btn-s">Clear</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2 style="font-size:15px">Add Story Card</h2>
+      <label>Source type
+        <select id="fSource">
+          <option value="image">Image Card (shareable PNG)</option>
+          <option value="fb_embed">Facebook / Instagram Public Embed</option>
+        </select>
+      </label>
+      <label>Category
+        <select id="fCat">
+          <option>Breaking</option><option>Roads</option><option>Weather</option><option>Notice</option><option>Update</option>
+        </select>
+      </label>
+      <label>District
+        <select id="fDist">
+          <option>Sikkim</option><option>Gangtok</option><option>Mangan</option><option>Namchi</option><option>Gyalshing</option><option>Pakyong</option><option>Soreng</option>
+        </select>
+      </label>
+      <label>Headline<input id="fHeadline" placeholder="Crisp headline (max ~12 words)" /></label>
+      <label>Summary (optional 1–2 lines)<textarea id="fSummary" rows="2"></textarea></label>
+      <label>Image URL (or public FB/IG post URL for embeds)<input id="fUrl" placeholder="https://..." /></label>
+      <label>Credit<input id="fCredit" placeholder="e.g. Sikkim Police / Unsplash" /></label>
+      <button id="createBtn" class="btn-g" style="width:100%">Publish Now</button>
+    </div>
+  </section>
+
+  <section id="healthView" class="hidden"></section>
+</main>
+
+<nav id="tabBar" class="hidden">
+  <button data-tab="drafts" class="active">Drafts</button>
+  <button data-tab="live">Live</button>
+  <button data-tab="post">Post</button>
+  <button data-tab="health">Health</button>
+</nav>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let tab = "drafts";
+
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.classList.remove("hidden");
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.add("hidden"), 3000);
+}
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, { headers: { "Content-Type": "application/json" }, credentials: "same-origin", ...opts });
+  const data = await r.json().catch(() => ({}));
+  if (r.status === 401) { showLogin(); throw new Error("Unauthorized"); }
+  if (!r.ok) throw new Error(data.error || `HTTP ${r.status}`);
+  return data;
+}
+
+function showLogin() {
+  $("loginView").classList.remove("hidden");
+  $("tabBar").classList.add("hidden");
+  $("scrapeBtn").classList.add("hidden");
+  ["draftsView","liveView","postView","healthView"].forEach((id) => $(id).classList.add("hidden"));
+}
+
+function switchTab(next) {
+  tab = next;
+  document.querySelectorAll("#tabBar button").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+  $("draftsView").classList.toggle("hidden", tab !== "drafts");
+  $("liveView").classList.toggle("hidden", tab !== "live");
+  $("postView").classList.toggle("hidden", tab !== "post");
+  $("healthView").classList.toggle("hidden", tab !== "health");
+  loadAll();
+}
+
+function renderStoryCard(s, isDraft) {
+  const d = document.createElement("div");
+  d.className = "card";
+  d.innerHTML = `
+    <div class="row">
+      <span class="badge b-${esc(s.category)}">${esc(s.category)}</span>
+      <span class="meta">${esc(s.district)} · ${s.used_ai ? "AI: " + esc(s.ai_model) : "Rules"}${s.source_names?.length > 1 ? ` · ${s.source_names.length} sources` : ""}</span>
+    </div>
+    ${s.img_url ? `<img class="thumb" src="${esc(s.img_url)}" onerror="this.remove()" alt="">` : ""}
+    <div class="hl">${esc(s.headline)}</div>
+    ${s.summary ? `<div class="sum">${esc(s.summary)}</div>` : ""}
+    <div class="meta">${esc(s.credit || "")}${s.unconfirmed ? " · awaiting confirmation" : ""}</div>
+    <div class="btns">
+      ${isDraft ? `<button class="btn-g" data-act="publish">Publish</button>` : `<button class="btn-s" data-act="hide">Hide</button>`}
+      <button class="btn-s" data-act="pin">${s.pinned ? "Unpin" : "Pin"}</button>
+      <button class="btn-r" data-act="del">Delete</button>
+    </div>`;
+  const patch = async (body, msg) => { await api(`/api/admin/stories/${s.id}`, { method: "PATCH", body: JSON.stringify(body) }); toast(msg); loadAll(); };
+  if (isDraft) d.querySelector("[data-act=publish]").onclick = () => patch({ status: "published" }, "Published!");
+  else d.querySelector("[data-act=hide]").onclick = () => patch({ status: "hidden" }, "Moved to hidden.");
+  d.querySelector("[data-act=pin]").onclick = () => patch({ pinned: !s.pinned }, s.pinned ? "Unpinned." : "Pinned to top!");
+  d.querySelector("[data-act=del]").onclick = async () => { await api(`/api/admin/stories/${s.id}`, { method: "DELETE" }); toast("Deleted."); loadAll(); };
+  return d;
+}
+
+async function loadAll() {
+  try {
+    const dash = await api("/api/admin/dashboard");
+    $("loginView").classList.add("hidden");
+    $("tabBar").classList.remove("hidden");
+    $("scrapeBtn").classList.remove("hidden");
+    $("bannerInput").value = dash.breaking_banner || "";
+
+    if (tab === "drafts") {
+      const box = $("draftsView"); box.innerHTML = "";
+      const { stories } = await api("/api/admin/stories?status=draft&limit=40");
+      if (!stories.length) box.innerHTML = `<div class="card meta">No drafts waiting. Tap "Scrape now" to check sources.</div>`;
+      stories.forEach((s) => box.appendChild(renderStoryCard(s, true)));
+    } else if (tab === "live") {
+      const box = $("liveView"); box.innerHTML = "";
+      const { stories } = await api("/api/admin/stories?status=published&limit=40");
+      if (!stories.length) box.innerHTML = `<div class="card meta">No live stories yet.</div>`;
+      stories.forEach((s) => box.appendChild(renderStoryCard(s, false)));
+    } else if (tab === "health") {
+      const box = $("healthView"); box.innerHTML = "";
+      const c = dash.counts || {};
+      box.innerHTML = `<div class="card"><div class="hl">Counts &amp; Cache</div><div class="meta">Draft: ${c.draft||0} · Live: ${c.published||0} · Hidden: ${c.hidden||0} · Feed v${dash.feed_version}</div><div class="meta">Last poll: ${esc(dash.last_run?.finished_at || "not yet")} (+${dash.last_run?.added || 0} new)</div></div>`;
+      const aiCard = document.createElement("div"); aiCard.className = "card";
+      aiCard.innerHTML = `<div class="hl">AI Providers</div>` + (dash.ai_providers || []).map((p) =>
+        `<div class="row meta"><span>${esc(p.provider)} · ${esc(p.model)}</span><span>${p.configured ? (p.cooldown_seconds ? `cooldown ${p.cooldown_seconds}s` : "ready") : "no key"}</span></div>`
+      ).join("");
+      box.appendChild(aiCard);
+      const srcCard = document.createElement("div"); srcCard.className = "card";
+      srcCard.innerHTML = `<div class="hl">Sources</div>` + (dash.sources || []).map((s) =>
+        `<div class="meta"><strong>${esc(s.name)}</strong> — ${esc(s.last_status)} (${s.items_found} found, +${s.items_added}) ${s.last_error ? `· ${esc(s.last_error)}` : ""}</div>`
+      ).join("");
+      box.appendChild(srcCard);
+    }
+  } catch {}
+}
+
+$("loginBtn").onclick = async () => {
+  try {
+    await api("/api/admin/login", { method: "POST", body: JSON.stringify({ password: $("pwInput").value }) });
+    toast("Signed in."); loadAll();
+  } catch (e) { toast(e.message); }
+};
+$("scrapeBtn").onclick = async () => {
+  const r = await api("/api/admin/poll", { method: "POST", body: "{}" });
+  toast(r.status === "started" ? "Scraping started in background…" : "Already running.");
+};
+$("saveBannerBtn").onclick = async () => {
+  await api("/api/admin/banner", { method: "POST", body: JSON.stringify({ text: $("bannerInput").value.trim() }) });
+  toast("Breaking banner updated.");
+};
+$("clearBannerBtn").onclick = async () => {
+  $("bannerInput").value = "";
+  await api("/api/admin/banner", { method: "POST", body: JSON.stringify({ text: "" }) });
+  toast("Banner cleared.");
+};
+$("createBtn").onclick = async () => {
+  const source = $("fSource").value;
+  const url = $("fUrl").value.trim();
+  const body = {
+    source, category: $("fCat").value, district: $("fDist").value,
+    headline: $("fHeadline").value.trim(), summary: $("fSummary").value.trim(),
+    credit: $("fCredit").value.trim() || "The Sikkim Daily", status: "published",
+    img_url: source === "image" ? url : "", media_url: source === "fb_embed" ? url : ""
+  };
+  await api("/api/admin/stories", { method: "POST", body: JSON.stringify(body) });
+  $("fHeadline").value = ""; $("fSummary").value = ""; $("fUrl").value = "";
+  toast("Story published!"); switchTab("live");
+};
+document.querySelectorAll("#tabBar button").forEach((b) => (b.onclick = () => switchTab(b.dataset.tab)));
+loadAll();
+</script>
+</body>
+</html>

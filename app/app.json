@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "The Sikkim Daily",
+    "slug": "sikkim-daily-application",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/logo.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#0B2740",
+    "splash": {
+      "image": "./assets/logo-clear.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0B2740"
+    },
+    "assetBundlePatterns": [
+      "assets/**/*"
+    ],
+    "android": {
+      "package": "in.thesikkimdaily.reader",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/logo-clear.png",
+        "backgroundColor": "#0B2740"
+      },
+      "permissions": [
+        "WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "in.thesikkimdaily.reader",
+      "supportsTablet": false
+    },
+    "plugins": [
+      "expo-font",
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow The Sikkim Daily to save news cards to your gallery.",
+          "savePhotosPermission": "Allow The Sikkim Daily to save news cards to your gallery."
+        }
+      ]
+    ],
+    "extra": {
+      "apiBaseUrl": "https://sikkim-daily-api.onrender.com"
+    }
+  }
+}

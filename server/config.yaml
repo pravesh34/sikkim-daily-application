@@ -1,0 +1,243 @@
+app:
+  name: The Sikkim Daily API
+  version: "1.0.0"
+  timezone: Asia/Kolkata
+  db_path: data/sikkim_daily.db
+  poll_interval_seconds: 300
+  feed_limit: 50
+  max_concurrency: 4
+  dedup_window_hours: 36
+  lookback_hours: 48
+  enrich_articles: true
+  verify_images: true
+  enable_ai: true
+  ai_dedup_check: true
+  auto_publish_default: false
+
+# Real Sikkim news sources (curated from news-tool; heavy PDF/video scrapers dropped)
+sources:
+  - id: chronicle_web
+    name: Sikkim Chronicle
+    adapter: rss
+    enabled: true
+    endpoint: https://www.thesikkimchronicle.com/feed/
+    trust_tier: local_outlet
+    timeout_seconds: 12
+
+  - id: voice_sikkim
+    name: The Voice of Sikkim
+    adapter: rss
+    enabled: true
+    endpoint: https://www.voiceofsikkim.com/feed/
+    trust_tier: local_outlet
+    timeout_seconds: 12
+
+  - id: sikkim_today
+    name: The Sikkim Today
+    adapter: rss
+    enabled: true
+    endpoint: https://www.thesikkimtoday.com/feed/
+    trust_tier: local_outlet
+    timeout_seconds: 12
+
+  - id: eastmojo
+    name: EastMojo · Sikkim
+    adapter: rss
+    enabled: true
+    endpoint: https://eastmojo.com/sikkim/feed/
+    trust_tier: local_outlet
+    timeout_seconds: 12
+
+  - id: northeast_today
+    name: Northeast Today · Sikkim
+    adapter: rss
+    enabled: true
+    endpoint: https://www.northeasttoday.in/category/sikkim/feed/
+    trust_tier: local_outlet
+    timeout_seconds: 12
+
+  - id: nenow
+    name: Northeast Now · Sikkim
+    adapter: rss
+    enabled: true
+    endpoint: https://nenow.in/north-east-news/sikkim/feed
+    trust_tier: local_outlet
+    timeout_seconds: 12
+
+  - id: hub_news
+    name: Hub News · Sikkim
+    adapter: rss
+    enabled: true
+    endpoint: https://www.hubnetwork.in/tag/sikkim/feed/
+    trust_tier: local_outlet
+    timeout_seconds: 12
+
+  - id: northeast_live
+    name: Northeast Live · Sikkim
+    adapter: rss
+    enabled: true
+    endpoint: https://northeastlivetv.com/tag/sikkim/feed/
+    trust_tier: local_outlet
+    timeout_seconds: 12
+
+  - id: ne_india_broadcast
+    name: NE India Broadcast · Sikkim
+    adapter: rss
+    enabled: true
+    endpoint: https://neindiabroadcast.com/tag/sikkim/feed/
+    trust_tier: local_outlet
+    timeout_seconds: 12
+
+  - id: google_news_sikkim
+    name: Google News · Sikkim
+    adapter: rss
+    enabled: true
+    endpoint: https://news.google.com/rss/search?q=Sikkim%20when:1d&hl=en-IN&gl=IN&ceid=IN:en
+    trust_tier: aggregator
+    timeout_seconds: 10
+
+  - id: ipr_channel
+    name: Sikkim IPR · YouTube
+    adapter: youtube_rss
+    enabled: true
+    endpoint: https://www.youtube.com/feeds/videos.xml?channel_id=UCZ-7SrSRVd1UTwudtmaykmg
+    trust_tier: official
+    timeout_seconds: 12
+
+  - id: police_channel
+    name: Sikkim Police · YouTube
+    adapter: youtube_rss
+    enabled: true
+    endpoint: https://www.youtube.com/feeds/videos.xml?channel_id=UCtc_xfRGhSO7yEOtqD60tAg
+    trust_tier: official
+    timeout_seconds: 12
+
+  - id: imd_channel
+    name: IMD Gangtok · YouTube
+    adapter: youtube_rss
+    enabled: true
+    endpoint: https://www.youtube.com/feeds/videos.xml?channel_id=UC7sQt7nhdSsWDx45he85lyg
+    trust_tier: official
+    timeout_seconds: 12
+
+  - id: dd_gangtok
+    name: DD Gangtok · YouTube
+    adapter: youtube_rss
+    enabled: true
+    endpoint: https://www.youtube.com/feeds/videos.xml?channel_id=UC-a3T4sL_irJ771aDm80dDA
+    trust_tier: official
+    timeout_seconds: 12
+
+  - id: chronicle_video
+    name: Sikkim Chronicle · YouTube
+    adapter: youtube_rss
+    enabled: true
+    endpoint: https://www.youtube.com/feeds/videos.xml?channel_id=UCcwlzxkvBYAVRfo7gSBC61g
+    trust_tier: local_outlet
+    timeout_seconds: 12
+
+  - id: sikkim_express
+    name: Sikkim Express
+    adapter: html
+    enabled: true
+    endpoint: https://www.sikkimexpress.com/section-news/latest-news
+    trust_tier: local_outlet
+    timeout_seconds: 15
+    selector: "a[href*='/news-details/']"
+
+  - id: mangan_roads
+    name: Mangan District · Road Status
+    adapter: html
+    enabled: true
+    endpoint: https://mangan.nic.in/road-status/
+    trust_tier: official
+    default_category: Roads
+    default_district: Mangan
+    timeout_seconds: 15
+    selector: "article a, .entry-title a, table a"
+
+  - id: police_notices
+    name: Sikkim Police · Notices
+    adapter: html
+    enabled: true
+    endpoint: https://police.sikkim.gov.in/visitor/notifications
+    trust_tier: official
+    default_category: Notice
+    default_district: Gangtok
+    timeout_seconds: 15
+    selector: "a[href]"
+
+  - id: ipr_sikkim
+    name: Sikkim Govt · Press Releases
+    adapter: html
+    enabled: true
+    endpoint: https://www.sikkim.gov.in/media/pressrelease
+    trust_tier: official
+    default_category: Notice
+    default_district: Sikkim
+    timeout_seconds: 15
+    selector: "a[href]"
+
+  # Optional Meta Graph public feeds (activated only when META_RADAR_TOKEN is set)
+  - id: chronicle_facebook
+    name: Sikkim Chronicle · Facebook
+    adapter: meta_facebook
+    enabled: true
+    endpoint: https://www.facebook.com/thesikkimchronicle/
+    page_handle: thesikkimchronicle
+    trust_tier: local_outlet
+    timeout_seconds: 12
+
+  - id: chronicle_instagram
+    name: Sikkim Chronicle · Instagram
+    adapter: meta_instagram
+    enabled: true
+    endpoint: https://www.instagram.com/thesikkimchronicle/
+    ig_username: thesikkimchronicle
+    trust_tier: local_outlet
+    timeout_seconds: 12
+
+relevance:
+  required_any:
+    - sikkim
+    - gangtok
+    - namchi
+    - mangan
+    - gyalshing
+    - pakyong
+    - soreng
+    - rangpo
+    - singtam
+    - ranipool
+    - lachung
+    - lachen
+    - pelling
+    - chungthang
+    - teesta
+    - nh-10
+    - nh10
+    - sevoke
+    - mg marg
+    - nathula
+    - tsomgo
+    - zuluk
+    - ravangla
+    - jorethang
+    - geyzing
+    - yuksom
+    - सिक्किम
+    - गान्तोक
+    - गंगटोक
+  districts:
+    Gangtok: [gangtok, ranipool, singtam, rangpo, mg marg, mg road, nathula, tsomgo, east sikkim, tadong, deorali, rumtek]
+    Mangan: [mangan, chungthang, lachung, lachen, north sikkim, dzongu, gurudongmar, yumthang]
+    Namchi: [namchi, ravangla, jorethang, south sikkim, temiteagarden, temi, tendong]
+    Gyalshing: [gyalshing, geyzing, pelling, yuksom, west sikkim, dentam, soreng-west, hee bermiok]
+    Pakyong: [pakyong, zuluk, rhenock, rongli, arik, silk route, pakyong airport]
+    Soreng: [soreng, sombaria, daramdin, kaluk, rinchenpong]
+  categories:
+    Breaking: [breaking, alert, emergency, earthquake, fire, landslide, flood, flash flood, cloudburst, fatal, dead, killed, tragedy, collapse, evacuation, urgent]
+    Roads: [road, highway, nh-10, nh10, traffic, convoy, landslide blocks, closed, reopened, detour, bridge, blocked, travel advisory, permit, sevoke]
+    Weather: [weather, rain, rainfall, snow, snowfall, imd, cyclone, hail, fog, cold wave, heatwave, thunderstorm, forecast, yellow warning, orange warning, red warning]
+    Notice: [notice, notification, circular, order, tender, recruitment, vacancy, scholarship, exam, deadline, press release, advisory, holiday, curfew, section 144, government]
+    Update: [update, launch, inaugurate, festival, football, health camp, tourism, school, college, meeting, achievement, award, cultural]
