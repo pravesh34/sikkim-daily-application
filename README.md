@@ -14,7 +14,7 @@ All poster/card rendering happens **on the user's phone** only when they tap **S
 
 ## Backend (`server/`) — Render Free Deployment
 
-1. Create a **New Blueprint** (or Web Service) on Render connected to this repository, pointing `rootDir` to `server/` (uses `server/render.yaml`).
+1. Create a **New Blueprint** (or Web Service) on Render connected to this repository — it automatically reads `render.yaml` at the repo root (with `rootDir: server`).
 2. Set `ADMIN_PASSWORD` (8+ chars; generated automatically by `render.yaml`).
 3. Optional environment variables (all safe to leave blank at first):
    - **AI pipeline** (`Groq → Gemini → OpenRouter → NVIDIA`, pure HTTP with hallucination guardrails & rule-based fallback): `GROQ_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `NVIDIA_API_KEY`
